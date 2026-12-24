@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World for Marifa 🤍</title>
+  <meta name="description" content="A thousand feelings, one special girl. Made with love by Ebad for Marifa." />
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Great Vibes, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pearl: '#FDFBF9',
+            blush: '#F9E6EA',
+            'blush-deep': '#F2CFD8',
+            rosewood: '#A81C3A',
+            'rose-soft': '#C94B67',
+            gold: '#D4AF37',
+            'gold-light': '#E9D282',
+            ink: '#3A2328',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            display: ['"Cormorant Garamond"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --pearl: #FDFBF9;
+      --blush: #F9E6EA;
+      --rose: #A81C3A;
+      --gold: #D4AF37;
+      --ink: #3A2328;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(180deg, #FDFBF9 0%, #FFF7F9 45%, #FDFBF9 100%);
+      color: var(--ink);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hide main content scroll until opening envelope is opened */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Soft luxury gold divider */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1rem auto 2rem;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: '';
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    /* Glass pearl card */
+    .pearl-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 38px rgba(168, 28, 58, 0.08);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .pearl-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(168, 28, 58, 0.14);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+
+    /* Opening Screen Wax-Sealed Envelope */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #FFF6F8 0%, #F9E6EA 52%, #F2D3DC 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      padding: 1.5rem;
+    }
+    #opening-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(340px, 88vw);
+      height: 225px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #FFFFFF, #FCF2F4);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(168, 28, 58, 0.22);
+      overflow: hidden;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(160deg, #FDEFF2, #F4D2DC);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-letter-peek {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 12px;
+      height: 75%;
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+    .envelope-wrap.open .envelope-letter-peek {
+      transform: translateY(-75px);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #D93B5A, #A81C3A 65%, #751126 100%);
+      border: 2px solid rgba(233, 210, 130, 0.85);
+      box-shadow: 0 6px 18px rgba(168, 28, 58, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF6E5;
+      font-size: 1.3rem;
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+    .envelope-wrap.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 6px 18px rgba(168, 28, 58, 0.4), 0 0 0 0 rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 8px 26px rgba(168, 28, 58, 0.55), 0 0 0 12px rgba(212, 175, 55, 0); }
+    }
+
+    /* Fairy Lights */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+    .fairy-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFF3C4;
+      box-shadow: 0 0 10px 3px rgba(233, 210, 130, 0.85), 0 0 20px 6px rgba(249, 230, 234, 0.65);
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .fairy-bulb:nth-child(even) {
+      animation-delay: 1.2s;
+      background: #FFE6EE;
+      box-shadow: 0 0 10px 3px rgba(255, 196, 214, 0.85);
+    }
+    .fairy-bulb:nth-child(3n) {
+      animation-delay: 0.6s;
+      margin-top: 8px;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Floating Butterflies */
+    .butterfly {
+      position: fixed;
+      font-size: 1.2rem;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0.65;
+      animation: flutter 14s ease-in-out infinite;
+    }
+    @keyframes flutter {
+      0% { transform: translate(0, 0) rotate(0deg) scale(0.9); }
+      25% { transform: translate(35px, -28px) rotate(12deg) scale(1.05); }
+      50% { transform: translate(-15px, -55px) rotate(-8deg) scale(0.95); }
+      75% { transform: translate(28px, -20px) rotate(10deg) scale(1.08); }
+      100% { transform: translate(0, 0) rotate(0deg) scale(0.9); }
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 26px 14px;
+      border-radius: 6px;
+      box-shadow: 0 16px 40px rgba(58, 35, 40, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 22px;
+      background: rgba(249, 230, 234, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03) translateY(-6px) !important;
+      box-shadow: 0 24px 55px rgba(168, 28, 58, 0.2);
+      z-index: 10;
+    }
+
+    /* Virtual 3D-style Gift Box */
+    .gift-stage {
+      perspective: 900px;
+    }
+    .gift-box {
+      position: relative;
+      width: 170px;
+      height: 140px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .gift-box:hover { transform: scale(1.05); }
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 108px;
+      background: linear-gradient(145deg, #B82545, #8F1530);
+      border-radius: 10px;
+      box-shadow: 0 18px 36px rgba(168, 28, 58, 0.32);
+      border: 1.5px solid rgba(233, 210, 130, 0.55);
+      overflow: hidden;
+    }
+    .gift-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #C7A02C, #F0DA8A, #C7A02C);
+    }
+    .gift-lid {
+      position: absolute;
+      top: 12px;
+      left: -8px;
+      width: calc(100% + 16px);
+      height: 36px;
+      background: linear-gradient(145deg, #C93353, #9B1A36);
+      border-radius: 8px;
+      border: 1.5px solid rgba(233, 210, 130, 0.7);
+      box-shadow: 0 8px 18px rgba(168, 28, 58, 0.25);
+      transform-origin: bottom left;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #C7A02C, #F0DA8A, #C7A02C);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      z-index: 5;
+      transition: transform 0.8s ease, opacity 0.5s ease;
+    }
+    .gift-box.opened .gift-lid {
+      transform: rotate(-118deg) translate(-18px, -10px);
+    }
+    .gift-box.opened .gift-bow {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-20px);
+    }
+
+    /* Animated dashed path for Karachi - Faisalabad */
+    .dash-animate {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 22s linear infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -320; }
+    }
+
+    /* Heartbeat Glow */
+    .heart-glow {
+      animation: heartBeat 1.8s ease-in-out infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(168, 28, 58, 0.35)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 22px rgba(168, 28, 58, 0.7)); }
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="locked selection:bg-blush selection:text-rosewood">
+
+  <!-- Background Floating Rose Petals & Hearts Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Subtle Fairy Lights along top edge -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+    <span class="fairy-bulb"></span><span class="fairy-bulb"></span><span class="fairy-bulb"></span>
+  </div>
+
+  <!-- Decorative Butterflies -->
+  <div class="butterfly hidden sm:block" style="top: 22%; left: 6%;" aria-hidden="true">🦋</div>
+  <div class="butterfly hidden sm:block" style="top: 62%; right: 5%; animation-delay: 3s;" aria-hidden="true">🦋</div>
+
+  <!-- ================= 1. OPENING SCREEN (Wax-Sealed Envelope) ================= -->
+  <div id="opening-screen" role="dialog" aria-label="Surprise Envelope for Marifa">
+    <p class="font-script text-3xl sm:text-4xl text-rosewood mb-2 text-center">A Little World for Marifa 🤍</p>
+    <p class="text-sm sm:text-base text-ink/80 mb-8 text-center max-w-md px-2">
+      "Hey Marifa, someone made a little world just for you..."
+    </p>
+
+    <div class="envelope-wrap mb-8" id="intro-envelope" onclick="openSurprise()">
+      <div class="envelope-body">
+        <div class="envelope-letter-peek">
+          <span class="font-script text-2xl text-rosewood">For My Dearest Marifa</span>
+          <span class="text-xs text-ink/70 mt-1">With all my heart, Ebad 🤍</span>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true">❤</div>
+      </div>
+    </div>
+
+    <button
+      onclick="openSurprise()"
+      class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rosewood to-rose-soft text-white font-medium tracking-wider text-sm shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all border border-gold-light/60"
+    >
+      OPEN MY SURPRISE 🤍
+    </button>
+    <p class="text-[11px] text-ink/50 mt-4 tracking-wide">Tap the envelope or button above</p>
+  </div>
+
+  <!-- ================= 2. FLOATING MUSIC PLAYER (NO AUTOPLAY) ================= -->
+  <div class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <!-- Collapsible Official Embed Drawer -->
+    <div id="music-drawer" class="hidden w-[300px] sm:w-[330px] pearl-card rounded-2xl p-3 shadow-2xl border border-gold/50">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <p class="text-xs font-semibold text-rosewood">Him &amp; I</p>
+          <p class="text-[11px] text-ink/60">G-Eazy &amp; Halsey • Press play below</p>
+        </div>
+        <button onclick="toggleMusicDrawer()" class="text-ink/50 hover:text-rosewood p-1 text-lg leading-none" aria-label="Close music player">&times;</button>
+      </div>
+      <!-- Official Spotify Embed (User presses Play manually) -->
+      <iframe
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/5k38nJzk1A1916L5xK3k1L?utm_source=generator&theme=0"
+        width="100%"
+        height="80"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="Him & I by G-Eazy and Halsey on Spotify"
+      ></iframe>
+      <div class="mt-2 flex items-center justify-between text-[11px]">
+        <a href="https://open.spotify.com/search/Him%20%26%20I%20G-Eazy%20Halsey" target="_blank" rel="noopener" class="text-rosewood underline">Open in Spotify</a>
+        <a href="https://www.youtube.com/results?search_query=G-Eazy+Halsey+Him+and+I+official" target="_blank" rel="noopener" class="text-ink/70 hover:text-rosewood underline">Watch on YouTube</a>
+      </div>
+    </div>
+
+    <!-- Floating Play/Pause Toggle Pill -->
+    <button
+      id="music-toggle-btn"
+      onclick="toggleMusicDrawer()"
+      class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur border border-gold/60 shadow-lg hover:shadow-xl hover:scale-105 transition-all text-ink"
+      aria-label="Toggle Him & I music player"
+    >
+      <span class="w-8 h-8 rounded-full bg-gradient-to-br from-rosewood to-rose-soft text-white flex items-center justify-center text-xs shadow">
+        <span id="music-icon">▶</span>
+      </span>
+      <span class="text-left leading-tight pr-1">
+        <span class="block text-xs font-semibold text-rosewood">Him &amp; I</span>
+        <span class="block text-[10px] text-ink/60">Tap to play song</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ================= MAIN WEBSITE CONTENT ================= -->
+  <main id="main-content" class="relative z-20">
+
+    <!-- 3. HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 pb-16 relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 35%, rgba(249,230,234,0.65) 0%, transparent 65%);"></div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold font-medium mb-4 relative">
+        A thousand feelings, one special girl
+      </p>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-bold text-rosewood tracking-wide relative">
+        MARIFA <span class="inline-block heart-glow">🤍</span>
+      </h1>
+
+      <div class="gold-divider relative">
+        <span class="text-rosewood text-sm">🌹</span>
+      </div>
+
+      <p class="font-script text-3xl sm:text-5xl text-ink/90 max-w-2xl leading-relaxed relative">
+        You're someone's favourite person.
+      </p>
+      <p class="mt-4 text-sm sm:text-base text-ink/70 max-w-lg relative">
+        Every detail on this page is a quiet reminder of how much you mean to me.
+      </p>
+
+      <div class="mt-8 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 border border-gold/40 shadow-sm text-xs tracking-widest uppercase text-rosewood relative">
+        <span>Made with love by Ebad</span>
+        <span>•</span>
+        <span>Karachi to Faisalabad</span>
+      </div>
+
+      <a href="#gallery" class="mt-12 inline-flex flex-col items-center text-xs text-ink/50 hover:text-rosewood transition-colors relative">
+        <span class="tracking-widest uppercase mb-1">Scroll into your world</span>
+        <span class="text-lg animate-bounce">↓</span>
+      </a>
+    </section>
+
+    <!-- 4. PERSONAL PHOTO GALLERY (3 Real Photos of Marifa) -->
+    <section id="gallery" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Captured Grace</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">The Girl Who Stole My Heart</h2>
+        <div class="gold-divider"><span class="text-rosewood">🤍</span></div>
+        <p class="text-sm text-ink/70 max-w-md mx-auto">
+          Three real photographs, zero filters needed — just the real Marifa I adore.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start reveal">
+        <!-- Photo 1 -->
+        <figure class="polaroid cursor-pointer" style="transform: rotate(-2.5deg);" onclick="openLightbox('photo1.jpg', 'The kind of calm beauty that makes the whole world slow down. 🤍')">
+          <div class="aspect-[4/5] overflow-hidden rounded-sm bg-blush/50">
+            <img
+              src="photo1.jpg"
+              alt="Marifa wearing a maroon hijab with a soft gentle smile"
+              class="w-full h-full object-cover object-top"
+              onerror="this.src='https://placehold.co/600x750/F9E6EA/A81C3A?text=Add+photo1.jpg+here'"
+            />
+          </div>
+          <figcaption class="mt-4 text-center">
+            <p class="font-script text-2xl text-rosewood">Softest Smile</p>
+            <p class="text-xs text-ink/70 mt-1">The kind of calm beauty that makes the whole world slow down.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Photo 2 -->
+        <figure class="polaroid cursor-pointer md:mt-6" style="transform: rotate(1.8deg);" onclick="openLightbox('photo2.jpg', 'Golden sunlight looks good on you, Marifa. Always effortless. 🌹')">
+          <div class="aspect-[4/5] overflow-hidden rounded-sm bg-blush/50">
+            <img
+              src="photo2.jpg"
+              alt="Marifa outdoors in golden sunlight wearing a light blue shirt"
+              class="w-full h-full object-cover object-center"
+              onerror="this.src='https://placehold.co/600x750/F9E6EA/A81C3A?text=Add+photo2.jpg+here'"
+            />
+          </div>
+          <figcaption class="mt-4 text-center">
+            <p class="font-script text-2xl text-rosewood">Golden Hour Girl</p>
+            <p class="text-xs text-ink/70 mt-1">Sunlight looks good on you, effortlessly pretty in every frame.</p>
+          </figcaption>
+        </figure>
+
+        <!-- Photo 3 -->
+        <figure class="polaroid cursor-pointer" style="transform: rotate(-1.5deg);" onclick="openLightbox('photo3.jpg', 'Graceful, timeless, and completely unforgettable. 🤍')">
+          <div class="aspect-[4/5] overflow-hidden rounded-sm bg-blush/50">
+            <img
+              src="photo3.jpg"
+              alt="Marifa sitting gracefully on a staircase in a black and white outfit"
+              class="w-full h-full object-cover object-top"
+              onerror="this.src='https://placehold.co/600x750/F9E6EA/A81C3A?text=Add+photo3.jpg+here'"
+            />
+          </div>
+          <figcaption class="mt-4 text-center">
+            <p class="font-script text-2xl text-rosewood">Pure Elegance</p>
+            <p class="text-xs text-ink/70 mt-1">Graceful, timeless, and my favourite person to look at.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="text-center text-[11px] text-ink/45 mt-8">
+        Tip for Ebad: Save your 3 real photos as <code>photo1.jpg</code>, <code>photo2.jpg</code>, and <code>photo3.jpg</code> in the same folder as <code>index.html</code> when hosting on GitHub Pages.
+      </p>
+    </section>
+
+    <!-- 5. HER LITTLE WORLD (6 Favourites Cards) -->
+    <section id="her-world" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">I Remember Every Little Detail</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">Her Little World</h2>
+        <div class="gold-divider"><span class="text-rosewood">✨</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">🤍</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">White</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Favourite Colour</p>
+          <p class="text-sm text-ink/75 mt-3">Pure, peaceful, and timeless — just like the feeling of talking to you.</p>
+        </div>
+
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">🌹</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">Red Roses</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Favourite Flowers</p>
+          <p class="text-sm text-ink/75 mt-3">One day I'll hand you a real bouquet in person instead of pixels on a screen.</p>
+        </div>
+
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">🍪</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">Oreo</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Favourite Biscuit</p>
+          <p class="text-sm text-ink/75 mt-3">Saving a whole pack to share with you the first time we finally sit together.</p>
+        </div>
+
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">🍬</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">Sweets &amp; Desserts</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Sweet Tooth</p>
+          <p class="text-sm text-ink/75 mt-3">Everything sweet reminds me of you, even though you're still sweeter.</p>
+        </div>
+
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">💄</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">Lip Tint, Gloss &amp; Face Tint</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Makeup Favourites</p>
+          <p class="text-sm text-ink/75 mt-3">You don't even need it, yet you still manage to look effortlessly dreamy.</p>
+        </div>
+
+        <div class="pearl-card rounded-3xl p-7 text-center">
+          <div class="text-4xl mb-3">🎂</div>
+          <h3 class="font-serif text-xl font-bold text-rosewood">7 December 2006</h3>
+          <p class="text-xs uppercase tracking-widest text-gold mt-1">Her Birthday</p>
+          <p class="text-sm text-ink/75 mt-3">The day the world quietly became a much softer, brighter place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR SPECIAL MOMENT (Emotional Centrepiece) -->
+    <section id="special-moment" class="py-24 px-5 sm:px-8 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-blush/35 via-blush/75 to-blush/35 pointer-events-none"></div>
+      <div class="max-w-3xl mx-auto relative text-center reveal">
+        <p class="text-xs uppercase tracking-[0.35em] text-gold font-semibold">The Heart of This Website</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">Our Most Special Moment</h2>
+        <div class="gold-divider"><span class="text-rosewood">❤️</span></div>
+
+        <div class="pearl-card rounded-[2rem] p-8 sm:p-12 border-2 border-gold/50 shadow-2xl">
+          <div class="text-5xl heart-glow mb-4">❤️</div>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-gold font-semibold">3 August 2026</p>
+          <p class="font-serif text-5xl sm:text-6xl font-bold text-rosewood mt-2 tracking-wide">1:57 AM</p>
+          <p class="font-script text-3xl sm:text-4xl text-ink mt-4">
+            "The first time you said I LOVE YOU."
+          </p>
+          <div class="w-16 h-0.5 bg-gold/60 mx-auto my-6"></div>
+          <p class="text-sm sm:text-base text-ink/80 leading-relaxed max-w-xl mx-auto">
+            Out of all the nights, all the messages, and all the hours we've talked across cities,
+            that exact minute — <strong>1:57 AM on 3 August 2026</strong> — is frozen in my heart forever.
+            Thank you for trusting me with those three words, Marifa.
+          </p>
+          <p class="mt-6 text-xs uppercase tracking-[0.25em] text-rosewood font-medium">— Ebad</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VIRTUAL GIFT BOX (Interactive 3D-Style) -->
+    <section id="gift-box" class="py-20 px-5 sm:px-8 max-w-5xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">A Little Surprise Inside</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">Your Virtual Gift Box</h2>
+        <div class="gold-divider"><span class="text-rosewood">🎁</span></div>
+        <p class="text-sm text-ink/70 mb-10">Tap the gift box to open it and reveal 5 little things chosen just for you.</p>
+      </div>
+
+      <div class="gift-stage reveal mb-10">
+        <div class="gift-box" id="virtual-gift" onclick="openGiftBox()">
+          <div class="gift-bow">🎀</div>
+          <div class="gift-lid"></div>
+          <div class="gift-base">
+            <div class="gift-ribbon-v"></div>
+          </div>
+        </div>
+        <p id="gift-hint" class="text-xs text-rosewood mt-5 font-medium tracking-wide animate-pulse">Click the box to unwrap ↑</p>
+      </div>
+
+      <!-- Revealed Gifts Grid -->
+      <div id="gift-items" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
+        <button onclick="showGiftModal('🌹', 'Bouquet of Red Roses', 'Fresh red roses just for you, Marifa. Because you deserve flowers on ordinary days too — not just special occasions.')" class="pearl-card rounded-2xl p-5 text-center hover:border-rosewood">
+          <div class="text-3xl mb-2">🌹</div>
+          <p class="text-xs font-semibold text-rosewood">Red Roses</p>
+        </button>
+        <button onclick="showGiftModal('🍪', 'Oreo Biscuits', 'A virtual pack of your favourite Oreos! I promise the real ones will taste even better when we finally share them.')" class="pearl-card rounded-2xl p-5 text-center hover:border-rosewood">
+          <div class="text-3xl mb-2">🍪</div>
+          <p class="text-xs font-semibold text-rosewood">Oreo Biscuits</p>
+        </button>
+        <button onclick="showGiftModal('🍬', 'Sweet Treats', 'All the sweets and desserts for my favourite sweet-tooth girl. Always wishing I could treat you to your favourites right now.')" class="pearl-card rounded-2xl p-5 text-center hover:border-rosewood">
+          <div class="text-3xl mb-2">🍬</div>
+          <p class="text-xs font-semibold text-rosewood">Sweet Treats</p>
+        </button>
+        <button onclick="showGiftModal('💄', 'Lip Gloss &amp; Lip Tint', 'Because I remember you love lip tint, lip gloss, and face tint. Sending you the prettiest shades in spirit until I can in person.')" class="pearl-card rounded-2xl p-5 text-center hover:border-rosewood">
+          <div class="text-3xl mb-2">💄</div>
+          <p class="text-xs font-semibold text-rosewood">Lip Gloss &amp; Tint</p>
+        </button>
+        <button onclick="showGiftModal('💌', 'Personalised Love Letter', 'A quiet promise inside: I am here, I am learning how to love you better every single day, and I am grateful it is you.')" class="pearl-card rounded-2xl p-5 text-center hover:border-rosewood sm:col-span-2 lg:col-span-1">
+          <div class="text-3xl mb-2">💌</div>
+          <p class="text-xs font-semibold text-rosewood">Love Letter</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. OUR DISTANCE (Karachi ❤️ Faisalabad) -->
+    <section id="distance" class="py-20 px-5 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Miles Apart, Never Distant at Heart</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">KARACHI ❤️ FAISALABAD</h2>
+        <div class="gold-divider"><span class="text-rosewood">✈️</span></div>
+      </div>
+
+      <div class="pearl-card rounded-[2rem] p-8 sm:p-12 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 text-center">
+          <div>
+            <div class="w-16 h-16 mx-auto rounded-full bg-blush flex items-center justify-center text-2xl shadow-inner border border-gold/40 heart-glow">📍</div>
+            <h3 class="font-serif text-2xl font-bold text-rosewood mt-3">Karachi</h3>
+            <p class="text-xs uppercase tracking-widest text-ink/60">Ebad</p>
+          </div>
+
+          <div class="py-2">
+            <svg viewBox="0 0 260 90" class="w-full h-24 overflow-visible" aria-hidden="true">
+              <path
+                d="M10 65 Q 70 10, 130 48 T 250 65"
+                fill="none"
+                stroke="#D4AF37"
+                stroke-width="2.5"
+                class="dash-animate"
+              />
+              <text x="130" y="34" text-anchor="middle" font-size="22">❤️</text>
+            </svg>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Connected by Heart</p>
+          </div>
+
+          <div>
+            <div class="w-16 h-16 mx-auto rounded-full bg-blush flex items-center justify-center text-2xl shadow-inner border border-gold/40 heart-glow">📍</div>
+            <h3 class="font-serif text-2xl font-bold text-rosewood mt-3">Faisalabad</h3>
+            <p class="text-xs uppercase tracking-widest text-ink/60">Marifa</p>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-ink/80 text-center max-w-2xl mx-auto mt-8 leading-relaxed">
+          We haven't met in person yet. There are real miles between Karachi and Faisalabad right now —
+          no pretending otherwise. Still, somehow, you've become my favourite part of every single day.
+          I dream of the day we turn this dotted line into real memories, side by side.
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. INTERACTIVE LOVE LETTER -->
+    <section id="love-letter" class="py-20 px-5 sm:px-8 max-w-3xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Read Slowly</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">A Letter From Ebad</h2>
+        <div class="gold-divider"><span class="text-rosewood">💌</span></div>
+      </div>
+
+      <div id="letter-closed" onclick="openLoveLetter()" class="pearl-card rounded-3xl p-10 cursor-pointer border-2 border-dashed border-gold/60 hover:bg-blush/30 transition-all reveal">
+        <div class="text-5xl mb-3">💌</div>
+        <p class="font-serif text-xl text-rosewood font-semibold">Tap to open your letter, Marifa</p>
+        <p class="text-xs text-ink/60 mt-1">Written straight from my heart</p>
+      </div>
+
+      <article id="letter-opened" class="hidden pearl-card rounded-3xl p-8 sm:p-12 text-left border border-gold/50 shadow-2xl">
+        <p class="font-script text-3xl text-rosewood mb-6">My dearest Marifa,</p>
+        <div class="space-y-4 text-sm sm:text-base text-ink/85 leading-relaxed">
+          <p>
+            I know I'm not always perfect with words or timing, and I know we have distance between us right now.
+            Still, I wanted to make something real and thoughtful for you — something that proves I notice the little
+            things about you and genuinely care about making you smile.
+          </p>
+          <p>
+            I want you to know that I'm committed to improving my efforts. Not just in big moments or sweet texts
+            once in a while, but through consistent actions — showing up for you, listening closely, remembering what
+            makes you happy, and making you feel valued and loved every single day.
+          </p>
+          <p>
+            I'll never forget <strong>3 August 2026 at 1:57 AM</strong>. Even though we haven't met in person yet,
+            your presence in my life has been so deeply real to me. Thank you for being patient, kind, and wonderfully yourself.
+          </p>
+          <p>
+            Until the day Karachi and Faisalabad finally meet in the same place, please let this little website be
+            a reminder that you are loved, remembered, and truly special to me.
+          </p>
+        </div>
+        <p class="font-script text-3xl text-rosewood mt-8 text-right">Always yours, Ebad 🤍</p>
+      </article>
+    </section>
+
+    <!-- 10. INTERACTIVE QUIZ -->
+    <section id="quiz" class="py-20 px-5 sm:px-8 max-w-3xl mx-auto">
+      <div class="text-center mb-10 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">A Cute Little Test</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">How Well Does Ebad Know Marifa?</h2>
+        <div class="gold-divider"><span class="text-rosewood">🤍</span></div>
+      </div>
+
+      <div id="quiz-box" class="pearl-card rounded-3xl p-7 sm:p-10 reveal">
+        <div class="flex justify-between items-center text-xs text-ink/60 mb-4">
+          <span id="quiz-progress">Question 1 of 5</span>
+          <span id="quiz-score-live" class="text-rosewood font-semibold">Score: 0</span>
+        </div>
+        <h3 id="quiz-question" class="font-serif text-xl sm:text-2xl font-bold text-ink mb-6"></h3>
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <p id="quiz-feedback" class="mt-5 text-sm text-rosewood font-medium min-h-[24px]"></p>
+        <button id="quiz-next" onclick="nextQuestion()" class="hidden mt-4 px-6 py-2.5 rounded-full bg-rosewood text-white text-xs uppercase tracking-widest hover:bg-rose-soft transition">
+          Next Question →
+        </button>
+      </div>
+    </section>
+
+    <!-- 11. OUR FUTURE MEMORIES -->
+    <section id="future" class="py-20 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Someday Soon, InshaAllah</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rosewood mt-2">Our Future Memories</h2>
+        <div class="gold-divider"><span class="text-rosewood">🌹</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">✨</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Our First Meeting</h3><p class="text-xs text-ink/70 mt-1">Finally seeing your real smile in person.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">🤍</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Our First Hug</h3><p class="text-xs text-ink/70 mt-1">No more distance, just pure warmth.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">🍪</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Eating Oreo Together</h3><p class="text-xs text-ink/70 mt-1">Sharing your favourite biscuit side by side.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">🍬</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Sharing Sweets</h3><p class="text-xs text-ink/70 mt-1">Trying every dessert you love together.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">🚶‍♀️</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Walking Together</h3><p class="text-xs text-ink/70 mt-1">Slow evening walks and endless talks.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center"><span class="text-3xl">📸</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Our First Pictures</h3><p class="text-xs text-ink/70 mt-1">Real Polaroids of the two of us together.</p></div>
+        <div class="pearl-card rounded-2xl p-6 text-center sm:col-span-2"><span class="text-3xl">🎂</span><h3 class="font-serif text-lg font-bold text-rosewood mt-2">Celebrating Birthdays Together</h3><p class="text-xs text-ink/70 mt-1">Making every 7th December unforgettable.</p></div>
+      </div>
+    </section>
+
+    <!-- 12. FINAL SURPRISE (Full-Screen Ending) -->
+    <section id="final-surprise" class="min-h-screen flex items-center justify-center px-6 py-24 relative overflow-hidden bg-gradient-to-b from-pearl via-blush to-blush-deep">
+      <div class="max-w-2xl mx-auto text-center relative z-10 reveal">
+        <div class="text-5xl mb-6 heart-glow">🌹❤️</div>
+        <div class="pearl-card rounded-[2.2rem] p-8 sm:p-14 border border-gold/60 shadow-2xl">
+          <p class="text-sm sm:text-lg text-ink/90 leading-relaxed whitespace-pre-line font-display italic">Marifa, I may not have expensive gifts to send you, but I can give you my time, attention, and genuine efforts.
+
+I want to keep learning how to make you smile, how to understand you, and how to make you feel special.
+
+This little website is not just a collection of pages. It's a little reminder that someone is thinking about you.
+
+With all my heart,</p>
+          <p class="font-serif text-3xl sm:text-4xl font-bold text-rosewood mt-6 tracking-widest">EBAD ❤️</p>
+        </div>
+
+        <button
+          onclick="shareWhatsApp()"
+          class="mt-8 px-7 py-3 rounded-full bg-white/90 text-rosewood border border-gold/60 shadow-lg hover:scale-105 transition text-xs uppercase tracking-widest font-semibold"
+        >
+          Share on WhatsApp 💌
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Photos -->
+  <div id="lightbox" class="fixed inset-0 z-[120] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-md w-full bg-white p-4 rounded-xl shadow-2xl text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Marifa photo" class="w-full max-h-[70vh] object-contain rounded-lg" />
+      <p id="lightbox-caption" class="mt-3 text-sm text-ink/80 font-display italic"></p>
+      <button onclick="closeLightbox()" class="mt-4 px-5 py-1.5 rounded-full bg-rosewood text-white text-xs">Close</button>
+    </div>
+  </div>
+
+  <!-- Gift Popup Modal -->
+  <div id="gift-modal" class="fixed inset-0 z-[120] hidden bg-black/50 backdrop-blur-sm items-center justify-center p-4" onclick="closeGiftModal()">
+    <div class="max-w-sm w-full pearl-card rounded-3xl p-8 text-center shadow-2xl" onclick="event.stopPropagation()">
+      <div id="gift-modal-icon" class="text-5xl mb-3"></div>
+      <h3 id="gift-modal-title" class="font-serif text-2xl font-bold text-rosewood"></h3>
+      <p id="gift-modal-msg" class="text-sm text-ink/80 mt-3 leading-relaxed"></p>
+      <button onclick="closeGiftModal()" class="mt-6 px-6 py-2 rounded-full bg-rosewood text-white text-xs uppercase tracking-widest">Aww, close 🤍</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Opening Envelope Surprise
+    function openSurprise() {
+      const env = document.getElementById('intro-envelope');
+      const screen = document.getElementById('opening-screen');
+      env.classList.add('open');
+      setTimeout(() => {
+        screen.classList.add('opened');
+        document.body.classList.remove('locked');
+      }, 950);
+    }
+
+    // 2. Music Drawer Toggle (No autoplay)
+    function toggleMusicDrawer() {
+      const drawer = document.getElementById('music-drawer');
+      const icon = document.getElementById('music-icon');
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      icon.textContent = isHidden ? '❚❚' : '▶';
+    }
+
+    // 3. Lightbox
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 4. Virtual Gift Box
+    function openGiftBox() {
+      const box = document.getElementById('virtual-gift');
+      if (box.classList.contains('opened')) return;
+      box.classList.add('opened');
+      document.getElementById('gift-hint').textContent = 'Tap each gift below to reveal its message 🤍';
+      document.getElementById('gift-items').classList.remove('hidden');
+    }
+    function showGiftModal(icon, title, msg) {
+      document.getElementById('gift-modal-icon').textContent = icon;
+      document.getElementById('gift-modal-title').textContent = title;
+      document.getElementById('gift-modal-msg').textContent = msg;
+      const m = document.getElementById('gift-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeGiftModal() {
+      const m = document.getElementById('gift-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // 5. Interactive Love Letter
+    function openLoveLetter() {
+      document.getElementById('letter-closed').classList.add('hidden');
+      document.getElementById('letter-opened').classList.remove('hidden');
+    }
+
+    // 6. Quiz: How Well Does Ebad Know Marifa?
+    const quizData = [
+      {
+        q: "What is Marifa's favourite colour?",
+        options: ['Black', 'White', 'Lavender', 'Sky Blue'],
+        answer: 1,
+        note: 'Always White 🤍 — pure, peaceful, and timeless, just like her.'
+      },
+      {
+        q: 'Which flower is her absolute favourite?',
+        options: ['Tulip', 'Sunflower', 'Red Rose 🌹', 'Lily'],
+        answer: 2,
+        note: 'Red Roses 🌹 — she deserves a whole bouquet in person someday.'
+      },
+      {
+        q: 'Which biscuit does she love the most?',
+        options: ['Oreo 🍪', 'Marie', 'Chocolate Chip', 'Digestive'],
+        answer: 0,
+        note: 'Oreo! First snack on the list when we finally meet.'
+      },
+      {
+        q: 'What are her favourite makeup essentials?',
+        options: ['Eyeshadow & Mascara', 'Lip Tint, Lip Gloss & Face Tint', 'Heavy Foundation', 'Contour Palette'],
+        answer: 1,
+        note: 'Lip tint, lip gloss & face tint 💄 — effortless beauty.'
+      },
+      {
+        q: 'When is Marifa’s birthday?',
+        options: ['3 August 2026', '7 December 2006', '14 February 2006', '12 December 2007'],
+        answer: 1,
+        note: '7 December 2006 🎂 — the day the world got brighter.'
+      }
+    ];
+    let qIndex = 0;
+    let qScore = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const item = quizData[qIndex];
+      answered = false;
+      document.getElementById('quiz-progress').textContent = `Question ${qIndex + 1} of ${quizData.length}`;
+      document.getElementById('quiz-score-live').textContent = `Score: ${qScore}`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('quiz-next').classList.add('hidden');
+
+      const opts = document.getElementById('quiz-options');
+      opts.innerHTML = '';
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-3.5 rounded-xl border border-gold/40 bg-white hover:bg-blush/50 text-sm text-ink transition text-left';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(i, btn);
+        opts.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(choice, btn) {
+      if (answered) return;
+      answered = true;
+      const item = quizData[qIndex];
+      const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+      if (choice === item.answer) {
+        qScore++;
+        btn.classList.add('bg-blush', 'border-rosewood', 'font-semibold');
+        document.getElementById('quiz-feedback').textContent = `Correct! ${item.note}`;
+      } else {
+        btn.classList.add('opacity-60');
+        buttons[item.answer].classList.add('bg-blush', 'border-rosewood', 'font-semibold');
+        document.getElementById('quiz-feedback').textContent = `Aww close! It's ${item.note}`;
+      }
+      document.getElementById('quiz-score-live').textContent = `Score: ${qScore}`;
+      document.getElementById('quiz-next').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < quizData.length) {
+        renderQuestion();
+      } else {
+        document.getElementById('quiz-box').innerHTML = `
+          <div class="text-center py-6">
+            <div class="text-5xl mb-3">🤍</div>
+            <h3 class="font-serif text-3xl font-bold text-rosewood">Final Score: ${qScore}/${quizData.length}</h3>
+            <p class="text-sm text-ink/80 mt-3 max-w-md mx-auto">
+              Whether it's 5/5 or anything else, Ebad remembers your favourite things because you genuinely matter to him.
+            </p>
+            <button onclick="qIndex=0;qScore=0;location.reload();" class="mt-6 px-6 py-2.5 rounded-full bg-rosewood text-white text-xs uppercase tracking-widest">Replay Quiz</button>
+          </div>`;
+      }
+    }
+
+    // 7. WhatsApp Share Button
+    function shareWhatsApp() {
+      const text = encodeURIComponent('Hey Marifa 🤍 I made a little world just for you: ' + window.location.href);
+      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
+    }
+
+    // 8. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // 9. Floating Rose Petals & Hearts Canvas
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 24; i++) {
+      petals.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: 6 + Math.random() * 8,
+        speedY: 0.4 + Math.random() * 0.9,
+        speedX: Math.random() * 0.6 - 0.3,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.02,
+        type: i % 3 === 0 ? 'heart' : 'petal'
+      });
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      petals.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.01) * 0.35;
+        p.rot += p.rotSpeed;
+        if (p.y > canvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = 0.42;
+        if (p.type === 'heart') {
+          ctx.fillStyle = '#A81C3A';
+          ctx.font = `${p.size + 4}px serif`;
+          ctx.fillText('❤', 0, 0);
+        } else {
+          ctx.fillStyle = '#F2B8C6';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+      requestAnimationFrame(animatePetals);
+    }
+
+    window.onload = function () {
+      renderQuestion();
+      animatePetals();
+    };
+  </script>
+</body>
+</html>
